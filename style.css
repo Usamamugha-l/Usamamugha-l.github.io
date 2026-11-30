@@ -2529,3 +2529,29 @@ header {
 .mobile-navbar-tabs-ul {
   gap: clamp(24px, 6vh, 60px);
 }
+
+/* Phones / small tablets: remove the big empty gap under the navbar.
+   The hero had 140px top padding plus a 100px-tall greeting line whose
+   text sat at the bottom, so the intro started ~240px below the menu. */
+@media screen and (max-width: 998px) {
+  .landing-page-container {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 24px;
+  }
+
+  #hello-friend {
+    height: auto;
+  }
+
+  /* tighter space between the intro text and the gear / Let's Talk button */
+  .contact-btn-div {
+    height: auto;
+    padding-top: 20px;
+    gap: 16px;
+  }
+
+  .setting-container {
+    padding: 0;
+  }
+}
