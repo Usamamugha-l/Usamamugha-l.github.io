@@ -2,7 +2,7 @@
 
 Personal portfolio site: firmware, sensor drivers and connected-device projects (ESP32/ESP8266, Arduino, C, Python).
 
-Live: https://usamamugha-l.github.io/github-repository/
+Live: https://usamamugha-l.github.io/
 
 ## Stack
 Plain HTML, CSS and JavaScript. No build step.

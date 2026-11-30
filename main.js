@@ -29,8 +29,11 @@ document.getElementById("switchforvisualmode").addEventListener("change", visual
 
 /* ---------- Contact button ---------- */
 const letsTalkBtn = document.getElementById("letsTalkBtn");
+// Opens a Gmail compose window in a new tab. A plain mailto: link does nothing
+// on computers without a desktop email app, which is most Windows PCs.
 letsTalkBtn.addEventListener("click", () => {
-    window.location.href = letsTalkBtn.dataset.mailto;
+    const to = encodeURIComponent(letsTalkBtn.dataset.email);
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}`, "_blank", "noopener");
 });
 
 /* ---------- Mobile menu ---------- */
@@ -84,35 +87,6 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 backToTopButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
-/* ---------- Custom cursor (mouse / trackpad only) ---------- */
-const cursorInner = document.getElementById("cursor-inner");
-const cursorOuter = document.getElementById("cursor-outer");
-
-if (window.matchMedia("(pointer: fine)").matches) {
-    document.addEventListener("mousemove", (e) => {
-        const x = `${e.clientX}px`;
-        const y = `${e.clientY}px`;
-        cursorInner.style.left = x;
-        cursorInner.style.top = y;
-        cursorOuter.animate({ left: x, top: y }, { duration: 500, fill: "forwards" });
-    });
-
-    // Attach hover listeners ONCE (previously re-attached on every mousemove).
-    document.querySelectorAll("a, label, button").forEach((el) => {
-        el.addEventListener("mouseenter", () => {
-            cursorInner.classList.add("hover");
-            cursorOuter.classList.add("hover");
-        });
-        el.addEventListener("mouseleave", () => {
-            cursorInner.classList.remove("hover");
-            cursorOuter.classList.remove("hover");
-        });
-    });
-} else {
-    cursorInner.style.display = "none";
-    cursorOuter.style.display = "none";
-}
 
 /* ---------- Certificate lightbox ---------- */
 const lightbox = document.getElementById("lightbox");

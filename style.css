@@ -143,6 +143,7 @@
 
 #home,
 #about,
+#experience,
 #skills,
 #certification,
 #projects {
@@ -241,7 +242,7 @@ html {
     --color-white: #fff;
     --color-black: #000;
     --color-dark-mode: #11111b;
-    --color-light-mode: #ece7e1;
+    --color-light-mode: #f4f3fa;
     --color-ddd-color: #ddd;
     --color-gray: #c4c4c4;
     --color-purple: #8000ff;
@@ -276,46 +277,10 @@ html {
     background-color: #8000ff
 }
 
-.cursor-inner {
-    width: 8px;
-    height: 8px;
-    background-color: var(--color-light-blue)
-}
-
-.cursor-outer {
-    width: 35px;
-    height: 35px;
-    border: 2px solid #fff
-}
-
-.cursor-inner,
-.cursor-outer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    z-index: 9999;
-    pointer-events: none
-}
-
 .setting-container,
 .settingactivate {
     transform-origin: left;
     transition-duration: .5s
-}
-
-.cursor-inner.hover {
-    width: 25px;
-    height: 25px;
-    transition: .2s;
-    mix-blend-mode: difference
-}
-
-.cursor-outer.hover {
-    width: 50px;
-    height: 50px;
-    transition: .2s
 }
 
 .activeThistab:before,
@@ -327,17 +292,17 @@ html {
 }
 
 .light-mode {
-    --color-dark-mode: #ece7e1;
+    --color-dark-mode: #f4f3fa;
     --color-black: #fff;
     --color-white: #000;
     --color-ddd-color: rgb(31, 31, 31);
     --color-navbarBorder-dark: #d1d6eb;
     --static-heading-gradient-blue: #0f7878;
     --static-heading-gradient-pink: #f09bb9;
-    --color-shadowDark: #e2ddd7;
-    --tech-stack-box-first-color: #e7e2db;
-    --tech-stack-box-second-color: #ece7e100;
-    --tech-stack-box-border-color: #dad5cf
+    --color-shadowDark: #e3e1ee;
+    --tech-stack-box-first-color: #eae8f4;
+    --tech-stack-box-second-color: #f4f3fa00;
+    --tech-stack-box-border-color: #d8d5e8
 }
 
 .setting-container {
@@ -544,10 +509,6 @@ noscript {
     color: var(--color-white)
 }
 
-.blob {
-    border-radius: 50%
-}
-
 .logo-top {
     height: 100%;
     justify-content: center;
@@ -579,28 +540,6 @@ noscript {
     height: 300px;
     z-index: -2;
     content: "";
-}
-
-.blob {
-    position: absolute;
-    right: -15%;
-    top: 0;
-    background-color: var(--color-light-purple);
-    width: 600px;
-    height: 100vh;
-    filter: blur(300px);
-    opacity: .3;
-    animation: 1s linear infinite alternate-reverse breath;
-}
-
-@keyframes breath {
-    from {
-        opacity: .3;
-    }
-
-    to {
-        opacity: .5;
-    }
 }
 
 .landing-page-container {
@@ -1355,9 +1294,6 @@ footer {
         font-size: 55%
     }
 
-    .blob,
-    .cursor-inner,
-    .cursor-outer,
     .navbar-tabs-ul {
         display: none
     }
@@ -1858,4 +1794,708 @@ label:focus-visible {
   color: #11111b;
   font-family: "Fira Code", monospace;
   font-size: 1.5rem;
+}
+
+/* ==========================================================
+   Landing page chip: skills drawn as a microchip pinout
+   ========================================================== */
+.landing-page-container {
+  gap: 3%;
+  height: auto;
+  min-height: calc(100vh - 115px);
+  padding: 60px 0;
+}
+
+/* hero spans the same width as the navbar (80%) */
+.landing-page-container .text-content {
+  width: 45%;
+}
+
+.hero-chip {
+  width: 32%;
+  max-width: 540px;
+  flex: none;
+  position: relative;
+  z-index: 1;
+}
+
+.chip-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 40px rgba(128, 0, 255, 0.18));
+}
+
+.chip-traces path {
+  fill: none;
+  stroke: var(--color-light-blue);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.chip-pads circle {
+  fill: var(--color-dark-mode);
+  stroke: var(--color-light-purple);
+  stroke-width: 3;
+}
+
+.chip-leads rect {
+  fill: #b9bcc7;
+}
+
+.chip-body rect {
+  fill: #0a0a12;
+  stroke: #2c2a3d;
+  stroke-width: 1.5;
+}
+
+.chip-notch {
+  fill: var(--color-dark-mode);
+  stroke: #2c2a3d;
+  stroke-width: 1.5;
+}
+
+.chip-pin1 {
+  fill: #3b3950;
+}
+
+.chip-svg text {
+  font-family: "Fira Code", monospace;
+}
+
+.chip-silk text {
+  fill: #e4e4ee;
+}
+
+.chip-part {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.chip-silk .chip-part-sub,
+.chip-silk .chip-ref {
+  font-size: 12px;
+  fill: #8d8aa6;
+  letter-spacing: 0.08em;
+}
+
+.chip-pinnum text {
+  font-size: 10px;
+  fill: #6d6a85;
+}
+
+.chip-labels text {
+  font-size: 15px;
+  font-weight: 500;
+  fill: var(--color-white);
+  letter-spacing: 0.04em;
+}
+
+.light-mode .chip-body rect,
+.light-mode .chip-notch {
+  stroke: #1b1a24;
+}
+
+.light-mode .chip-body rect {
+  fill: #1b1a24;
+}
+
+.light-mode .chip-traces path {
+  stroke: #2b7fc0;
+}
+
+.light-mode .chip-pads circle {
+  stroke: #8000ff;
+}
+
+/* one load moment: traces draw out from the chip, then pads and labels appear */
+@media (prefers-reduced-motion: no-preference) {
+  .chip-traces path {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: chip-draw 1s ease-out 0.4s forwards;
+  }
+
+  .chip-traces path:nth-child(2n) { animation-delay: 0.5s; }
+  .chip-traces path:nth-child(3n) { animation-delay: 0.6s; }
+
+  .chip-pads circle,
+  .chip-labels text {
+    opacity: 0;
+    animation: chip-appear 0.5s ease-out 1.2s forwards;
+  }
+}
+
+@keyframes chip-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes chip-appear {
+  to { opacity: 1; }
+}
+
+/* tablets and phones: chip sits under the intro text */
+@media screen and (max-width: 1200px) {
+  .landing-page-container {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 115px);
+    padding: 140px 0 60px;
+    gap: 50px;
+  }
+
+  .landing-page-container .text-content {
+    width: 80%;
+  }
+
+  .hero-chip {
+    width: 80%;
+    max-width: 520px;
+  }
+}
+
+/* Readable intro text: left-aligned (justify left wide gaps between words)
+   and a line height that scales with the font size instead of a fixed 20px */
+.justify-text {
+  text-align: left;
+}
+
+#info-para {
+  font-size: 1.8rem;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.about-info p {
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   Slimmer navbar
+   ========================================================== */
+header {
+  height: 88px;
+}
+
+.navbar {
+  height: 58px;
+  top: 12px;
+  width: min(80%, 1180px);
+  padding: 0 28px 0 14px;
+}
+
+.navbar-tabs-ul {
+  gap: clamp(24px, 3.2vw, 48px);
+}
+
+.navbar-tabs-ul li {
+  font-size: 1.4rem;
+}
+
+.logo-top img {
+  height: 46px;
+  width: auto;
+}
+
+/* ==========================================================
+   Hero: name and tagline shrink with the window so they
+   never run into the chip
+   ========================================================== */
+@media screen and (min-width: 1201px) {
+  .landing-page-container .text-content {
+    width: 48%;
+  }
+
+  .hero-chip {
+    width: 30%;
+  }
+}
+
+#name,
+#work {
+  font-size: min(8rem, 4.6vw);
+}
+
+#hello-friend {
+  font-size: min(3.5rem, 2.1vw);
+}
+
+@media screen and (max-width: 1200px) {
+  #name,
+  #work {
+    font-size: min(8rem, 8.2vw);
+  }
+
+  #hello-friend {
+    font-size: min(3.5rem, 4vw);
+  }
+}
+
+/* mobile menu button sits inside the slimmer navbar */
+@media screen and (max-width: 998px) {
+  .hamburger,
+  #hamburger {
+    height: 70px;
+  }
+
+  .hamburgerbase {
+    height: 58px;
+  }
+}
+
+
+/* ==========================================================
+   Navbar: links centred, border visible
+   ========================================================== */
+:root {
+  --color-navbarBorder-dark: rgba(255, 255, 255, 0.14);
+}
+
+.light-mode {
+  --color-navbarBorder-dark: #cfcbe3;
+}
+
+.navbar {
+  border-width: 1px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.light-mode .navbar {
+  box-shadow: 0 8px 24px rgba(60, 50, 120, 0.08);
+}
+
+@media screen and (min-width: 999px) {
+  .navbar-tabs {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+  }
+
+  .navbar-tabs-ul {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================
+   Section spacing: ~100px between sections instead of 150-200px
+   ========================================================== */
+.about-section-container {
+  padding-top: 110px;
+}
+
+.skills-section-container {
+  padding-top: 100px;
+}
+
+.projects-section-container {
+  padding: 100px 0;
+}
+
+/* ==========================================================
+   About Me
+   ========================================================== */
+.about-section {
+  width: min(80%, 1180px);
+}
+
+.info-dp-section {
+  align-items: flex-start;
+  gap: 56px;
+  margin-top: 40px;
+}
+
+.about-info {
+  width: auto;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* wide column, justified, with hyphenation so justify doesn't open gaps */
+.about-info p,
+.about-info p.justify-text {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  line-height: 1.75;
+  margin-bottom: 1.6rem;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 1.2rem 0 0;
+}
+
+.about-facts div {
+  padding: 14px 18px;
+  border: 1px solid var(--tech-stack-box-border-color);
+  border-radius: 14px;
+  background-image: linear-gradient(to bottom right, var(--tech-stack-box-first-color), var(--tech-stack-box-second-color));
+}
+
+.about-facts dt {
+  font-family: "Fira Code", monospace;
+  font-size: 1.3rem;
+  color: var(--color-light-blue);
+  margin-bottom: 4px;
+}
+
+.light-mode .about-facts dt {
+  color: #6a2bd9;
+}
+
+.about-facts dd {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-top: 28px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: linear-gradient(82.3deg, #965de9 10.8%, #6358ee 94.3%);
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(99, 88, 238, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cv-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(99, 88, 238, 0.45);
+}
+
+.cv-btn svg {
+  width: 18px;
+  fill: #fff;
+}
+
+/* photo: gradient frame matching the name, aligned with the text */
+.dp {
+  width: 32%;
+  flex: none;
+  margin-left: 0;
+  margin-top: 8px;
+  padding: 4px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--color-light-blue), var(--color-light-purple));
+  box-shadow: 0 18px 50px rgba(128, 0, 255, 0.22);
+}
+
+.dp img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+.dp::before,
+.dp::after {
+  display: none;
+}
+
+@media screen and (max-width: 998px) {
+  .info-dp-section {
+    flex-direction: column-reverse;
+    gap: 32px;
+  }
+
+  .dp {
+    width: min(320px, 80%);
+    align-self: center;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .about-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .about-info p,
+  .about-info p.justify-text {
+    text-align: left;
+    hyphens: manual;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   Full-width layout: every section matches the navbar width
+   ========================================================== */
+.about-section,
+.projects-section-div,
+.skills-section {
+  width: min(80%, 1180px);
+}
+
+.projects-grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.certification-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+@media screen and (min-width: 1201px) {
+  /* 16 skills in two even rows of 8 */
+  .tech-stack-wrapper {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .tech-stack-box {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 24px;
+  }
+
+  .tech-stack-box img {
+    width: 70%;
+  }
+
+  /* final-year project featured across the full row; the other 9 form a 3x3 grid */
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project-card.fyp-highlight {
+    grid-column: 1 / -1;
+  }
+
+  .project-card.fyp-highlight p {
+    max-width: 75ch;
+  }
+
+  .certification-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* tablets: even rows (skills 4x4, certificates 2x2) */
+@media screen and (min-width: 600px) and (max-width: 1200px) {
+  .tech-stack-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tech-stack-box {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .certification-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Fixes (2026-11-30) ---------- */
+
+/* Hero name: gradient lives on each letter, not the h1.
+   With background-clip:text on the h1, the parent kept painting the
+   original glyph while the hovered letter jello-animated -> ghost "U". */
+#name {
+  background: none;
+  -webkit-text-fill-color: initial;
+  animation: none;
+}
+
+#name .jello {
+  display: inline-block;
+  background-image: linear-gradient(-45deg, var(--color-light-blue), var(--color-light-purple), var(--color-light-blue), var(--color-light-purple));
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: 3s infinite gradient;
+  animation-delay: var(--d, 0s);
+}
+
+#name .jello:hover {
+  background-image: none;
+  background-color: #03e6ff;
+  animation: .9s both jello-vertical;
+}
+
+/* Section heading line runs to the right edge of the section */
+.section-heading .sectionHeadingP {
+  flex: 1;
+  width: auto;
+  min-width: 40px;
+}
+
+/* Fira Code merges "</" into one ligature glyph - keep < and / separate */
+.section-heading-article,
+.navbar-tabs-ul a,
+.mobile-navbar-tabs-li a {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* ==========================================================
+   Experience
+   ========================================================== */
+.experience-section-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 100px;
+}
+
+.experience-section {
+  width: min(80%, 1180px);
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-card {
+  margin-top: 30px;
+  background-image: linear-gradient(to bottom right, var(--tech-stack-box-first-color), var(--tech-stack-box-second-color));
+  border: 1px solid var(--tech-stack-box-border-color);
+  border-left: 3px solid var(--color-light-blue);
+  border-radius: 16px;
+  padding: 32px 36px;
+  box-shadow: 0 4px 12px var(--color-shadowDark);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-card:hover {
+  border-color: var(--color-purple);
+  border-left-color: var(--color-light-blue);
+  box-shadow: 0 8px 24px var(--color-shadowDark);
+}
+
+.experience-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.experience-role {
+  font-size: 2.4rem;
+  line-height: 1.3;
+  color: var(--color-white);
+}
+
+.experience-company {
+  margin-top: 4px;
+  font-size: 1.6rem;
+  color: var(--color-light-blue);
+  font-weight: 500;
+}
+
+.experience-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-white);
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  background-color: rgba(0, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.experience-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #2ee59d;
+}
+
+.experience-summary {
+  margin-top: 18px;
+  font-size: 1.7rem;
+  line-height: 1.7;
+  color: var(--color-ddd-color);
+  max-width: 85ch;
+}
+
+.experience-summary strong {
+  color: var(--color-white);
+}
+
+.experience-points {
+  list-style: none;
+  margin: 24px 0 20px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 32px;
+}
+
+.experience-points li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 1.5rem;
+  line-height: 1.65;
+  color: var(--color-ddd-color);
+}
+
+.experience-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background-image: linear-gradient(135deg, var(--color-light-blue), var(--color-light-purple));
+}
+
+.point-title {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-white);
+  margin-bottom: 2px;
+}
+
+@media screen and (max-width: 998px) {
+  .experience-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .experience-section {
+    width: 90%;
+  }
+
+  .experience-card {
+    padding: 22px 18px;
+  }
+
+  .experience-role {
+    font-size: 2rem;
+  }
+}
+
+/* six links now: keep the mobile menu inside short screens */
+.mobile-navbar-tabs-ul {
+  gap: clamp(24px, 6vh, 60px);
 }
